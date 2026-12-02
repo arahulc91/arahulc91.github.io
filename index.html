@@ -720,16 +720,6 @@ class SoftwareEngineer {
           .querySelectorAll(".fade-up")
           .forEach((el) => observer.observe(el));
 
-        document.addEventListener(
-          "mouseenter",
-          () => (cursor.style.display = "block"),
-          { passive: true },
-        );
-        document.addEventListener(
-          "mouseleave",
-          () => (cursor.style.display = "none"),
-          { passive: true },
-        );
 
         // Mobile menu
         const menuBtn = document.getElementById("mobile-menu-button");
