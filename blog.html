@@ -1,0 +1,245 @@
+<!--
+Copyright 2025 Alvin Rahul Chauhan. All rights reserved.
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <title>Blog - Alvin Rahul Chauhan</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/loader.js"></script>
+    <script src="js/blog-loader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.tailwindcss.com" defer></script>
+    <script
+      src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"
+      defer
+    ></script>
+    <script src="js/snake.js" defer></script>
+  </head>
+  <body>
+    <!-- Skip to main content -->
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:p-4 focus:bg-slate-900 focus:text-white z-50"
+      >Skip to main content</a
+    >
+
+    <!-- Custom cursor -->
+    <div class="custom-cursor" aria-hidden="true"></div>
+    <div class="loading-bar" aria-hidden="true"></div>
+
+    <!-- Ambient background orbs -->
+    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 w-full z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="nav-shell">
+          <a href="/" class="nav-brand"></a>
+          <div class="nav-links">
+            <a href="/#about" class="nav-link">About</a>
+            <a href="/#work" class="nav-link">Work</a>
+            <a href="/#blogs" class="nav-link">Blog</a>
+            <a href="/#contact" class="nav-link">Contact</a>
+            <button class="btn btn-secondary" id="theme-toggle">🌙</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main" class="pt-24 pb-12">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Blog Header -->
+        <div class="mb-12">
+          <a href="/#blogs" class="text-violet-400 hover:text-violet-300 mb-6 inline-flex items-center gap-2">
+            ← Back to Blog
+          </a>
+          <article class="blog-post">
+            <header class="mb-8 pb-8 border-b border-slate-700">
+              <h1 id="blog-title" class="text-4xl md:text-5xl font-bold mb-4 text-slate-100">Loading...</h1>
+              <div id="blog-meta" class="flex flex-wrap gap-6 text-slate-400">
+                <span id="blog-date">📅 Loading...</span>
+                <span id="blog-read-time">📖 Loading...</span>
+                <div id="blog-tags" class="flex gap-2 flex-wrap"></div>
+              </div>
+            </header>
+            
+            <div id="blog-content" class="prose prose-invert max-w-none mb-12">
+              <p class="text-slate-400">Loading blog post...</p>
+            </div>
+
+            <!-- Blog Navigation -->
+            <div class="border-t border-slate-700 pt-8 mt-12">
+              <div class="flex justify-between items-center">
+                <a id="prev-blog" href="#" class="btn btn-secondary" style="display: none;">← Previous Post</a>
+                <a href="/#blogs" class="btn btn-secondary">Back to Blog</a>
+                <a id="next-blog" href="#" class="btn btn-secondary" style="display: none;">Next Post →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 mt-20 pt-12 pb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-slate-400">
+          <p>&copy; 2025 Alvin Rahul Chauhan. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Markdown to HTML converter
+      function markdownToHtml(markdown) {
+        let html = markdown;
+        
+        // Code blocks
+        html = html.replace(/```([^\n]*)\n([\s\S]*?)```/g, '<pre><code class="language-$1">$2</code></pre>');
+        
+        // Inline code
+        html = html.replace(/`([^`]+)`/g, '<code class="bg-slate-800 px-2 py-1 rounded text-slate-100">$1</code>');
+        
+        // Headers
+        html = html.replace(/^### (.*?)$/gm, '<h3 class="text-xl font-bold mt-6 mb-3 text-violet-400">$1</h3>');
+        html = html.replace(/^## (.*?)$/gm, '<h2 class="text-2xl font-bold mt-8 mb-4 text-violet-300">$1</h2>');
+        html = html.replace(/^# (.*?)$/gm, '<h1 class="text-3xl font-bold mt-10 mb-4 text-violet-200">$1</h1>');
+        
+        // Bold
+        html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-slate-50">$1</strong>');
+        html = html.replace(/__(.+?)__/g, '<strong class="font-bold text-slate-50">$1</strong>');
+        
+        // Italic
+        html = html.replace(/\*(.*?)\*/g, '<em class="italic text-slate-200">$1</em>');
+        html = html.replace(/_(.+?)_/g, '<em class="italic text-slate-200">$1</em>');
+        
+        // Links
+        html = html.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" class="text-violet-400 hover:text-violet-300 underline" target="_blank">$1</a>');
+        
+        // Lists - unordered
+        html = html.replace(/^\* (.*?)$/gm, '<li class="ml-4">$1</li>');
+        html = html.replace(/^\- (.*?)$/gm, '<li class="ml-4">$1</li>');
+        html = html.replace(/(<li[^>]*>.*?<\/li>)/s, '<ul class="list-disc ml-4 my-3">$1</ul>');
+        
+        // Ordered lists
+        html = html.replace(/^\d+\. (.*?)$/gm, '<li class="ml-4">$1</li>');
+        
+        // Blockquotes
+        html = html.replace(/^> (.*?)$/gm, '<blockquote class="border-l-4 border-violet-500 pl-4 italic text-slate-300 my-3">$1</blockquote>');
+        
+        // Horizontal rules
+        html = html.replace(/^---+$/gm, '<hr class="border-t border-slate-700 my-6">');
+        
+        // Line breaks for paragraphs
+        html = html.replace(/\n\n/g, '</p><p class="text-slate-300 leading-relaxed mb-4">');
+        html = '<p class="text-slate-300 leading-relaxed mb-4">' + html + '</p>';
+        
+        return html;
+      }
+
+      // Load blog post from URL parameter
+      async function loadBlogPost() {
+        try {
+          // Wait for blogLoader to load all blogs
+          await new Promise((resolve) => {
+            const checkLoader = setInterval(() => {
+              if (blogLoader && blogLoader.blogs && blogLoader.blogs.length > 0) {
+                clearInterval(checkLoader);
+                resolve();
+              }
+            }, 50);
+            setTimeout(() => {
+              clearInterval(checkLoader);
+              resolve();
+            }, 5000);
+          });
+
+          // Get the blog filename from URL parameter
+          const urlParams = new URLSearchParams(window.location.search);
+          const fileName = urlParams.get('post');
+          
+          if (!fileName) {
+            document.getElementById('blog-content').innerHTML = 
+              '<p class="text-slate-400">No blog post specified. <a href="/#blogs" class="text-violet-400 hover:text-violet-300 underline">Back to blog</a></p>';
+            return;
+          }
+
+          const article = blogLoader.getBlogByFileName(fileName);
+          if (!article) {
+            document.getElementById('blog-content').innerHTML = 
+              '<p class="text-slate-400">Blog post not found. <a href="/#blogs" class="text-violet-400 hover:text-violet-300 underline">Back to blog</a></p>';
+            return;
+          }
+
+          // Format date
+          const date = new Date(article.date).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+
+          // Set page title
+          document.title = `${article.title} - Alvin Rahul Chauhan`;
+
+          // Update header
+          document.getElementById('blog-title').textContent = article.title;
+          document.getElementById('blog-date').textContent = `📅 ${date}`;
+          document.getElementById('blog-read-time').textContent = `📖 ${article.readTime} min read`;
+          
+          // Set tags
+          const tagsHtml = article.tags.map(tag => 
+            `<span class="text-violet-400">#${tag}</span>`
+          ).join('');
+          document.getElementById('blog-tags').innerHTML = tagsHtml;
+
+          // Convert and display content
+          document.getElementById('blog-content').innerHTML = markdownToHtml(article.body);
+
+          // Setup blog navigation
+          const currentIndex = blogLoader.blogs.findIndex(b => b.fileName === fileName);
+          const prevBlog = currentIndex > 0 ? blogLoader.blogs[currentIndex - 1] : null;
+          const nextBlog = currentIndex < blogLoader.blogs.length - 1 ? blogLoader.blogs[currentIndex + 1] : null;
+
+          if (prevBlog) {
+            document.getElementById('prev-blog').href = `blog.html?post=${encodeURIComponent(prevBlog.fileName)}`;
+            document.getElementById('prev-blog').textContent = `← ${prevBlog.title}`;
+            document.getElementById('prev-blog').style.display = 'inline-block';
+          }
+
+          if (nextBlog) {
+            document.getElementById('next-blog').href = `blog.html?post=${encodeURIComponent(nextBlog.fileName)}`;
+            document.getElementById('next-blog').textContent = `${nextBlog.title} →`;
+            document.getElementById('next-blog').style.display = 'inline-block';
+          }
+        } catch (err) {
+          console.error('Error loading blog post:', err);
+          document.getElementById('blog-content').innerHTML = 
+            `<p class="text-slate-400">Error loading blog post: ${err.message}</p>`;
+        }
+      }
+
+      // Load blog post when page loads
+      setTimeout(() => {
+        if (typeof blogLoader !== 'undefined') {
+          blogLoader.loadAllBlogs().then(() => loadBlogPost());
+        }
+      }, 100);
+    </script>
+
+    <script src="js/hacker-effects.js"></script>
+    <script src="js/funny-messages.js"></script>
+    <script src="https://talanoa-ai.com/widget.js" data-bot="d005eb11-a222-4614-86ec-fe05c4e4cfed" defer></script>
+  </body>
+</html>

@@ -1056,7 +1056,7 @@ class SoftwareEngineer {
                 <p class="blog-card-excerpt">${article.description}</p>
                 <div style="margin-top: auto;">
                   <p class="text-xs text-slate-500 mb-3">${tags}</p>
-                  <a href="${article.url}" class="blog-card-link">
+                  <a href="blog.html?post=${encodeURIComponent(article.fileName)}" class="blog-card-link">
                     Read Article &rarr;
                   </a>
                 </div>

@@ -149,6 +149,15 @@ class MarkdownBlogLoader {
       blog.description.toLowerCase().includes(lower)
     );
   }
+
+  /**
+   * Get a specific blog by file name
+   * @param {string} fileName - File name of the blog
+   * @returns {object} - Blog post or null
+   */
+  getBlogByFileName(fileName) {
+    return this.blogs.find(blog => blog.fileName === fileName) || null;
+  }
 }
 
 // Export for use in HTML
