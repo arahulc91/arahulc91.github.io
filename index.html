@@ -501,7 +501,7 @@ class SoftwareEngineer {
           </div>
           <div class="flex justify-center mt-12">
             <a href="https://dev.to/arahulc91" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-              View All Articles on Dev.to &rarr;
+              More Articles on Dev.to &rarr;
             </a>
           </div>
         </div>
@@ -1023,32 +1023,26 @@ class SoftwareEngineer {
       }
       fetchGitHubRepos();
 
-      // Fetch articles from Dev.to
-      async function fetchDevToArticles() {
+      // Fetch articles from markdown files
+      async function fetchMarkdownArticles() {
         try {
-          // Use CORS proxy to bypass browser CORS restrictions
-          const devtoUrl = 'https://dev.to/api/articles?username=arahulc91&per_page=6';
-          const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent(devtoUrl);
-          
-          const response = await fetch(proxyUrl);
-          const data = await response.json();
-          const articles = JSON.parse(data.contents);
           const grid = document.getElementById('blog-grid');
-          
+          const articles = await blogLoader.loadAllBlogs();
+
           if (!articles || articles.length === 0) {
-            grid.innerHTML = '<div class="col-span-full text-center text-slate-400">No articles found. Check out my Dev.to profile!</div>';
+            grid.innerHTML = '<div class="col-span-full text-center text-slate-400">No articles found. Add markdown files to the blogs folder to get started!</div>';
             return;
           }
 
           function createBlogCard(article) {
-            const date = new Date(article.published_at).toLocaleDateString('en-US', {
+            const date = new Date(article.date).toLocaleDateString('en-US', {
               year: 'numeric',
               month: 'short',
               day: 'numeric'
             });
-            const readTime = article.reading_time_minutes || Math.ceil(article.body_html.length / 200);
-            const tags = article.tag_list.slice(0, 2).map(tag => `#${tag}`).join(' ');
-            
+            const readTime = article.readTime || 5;
+            const tags = article.tags.slice(0, 2).map(tag => `#${tag}`).join(' ');
+
             return `
               <div class="glass-card p-6 blog-card flex flex-col">
                 <div class="blog-card-header">
@@ -1057,12 +1051,11 @@ class SoftwareEngineer {
                 </div>
                 <div class="blog-card-meta">
                   <span>📖 ${readTime} min read</span>
-                  <span>❤️ ${article.positive_reactions_count}</span>
                 </div>
-                <p class="blog-card-excerpt">${article.description || article.title}</p>
+                <p class="blog-card-excerpt">${article.description}</p>
                 <div style="margin-top: auto;">
                   <p class="text-xs text-slate-500 mb-3">${tags}</p>
-                  <a href="${article.url}" target="_blank" rel="noopener noreferrer" class="blog-card-link">
+                  <a href="${article.url}" class="blog-card-link">
                     Read Article &rarr;
                   </a>
                 </div>
@@ -1071,21 +1064,22 @@ class SoftwareEngineer {
           }
 
           grid.innerHTML = articles.map(createBlogCard).join('');
-          
+
           setTimeout(() => {
             grid.querySelectorAll('.blog-card').forEach((card, i) => {
               setTimeout(() => card.classList.add('visible'), i * 80);
             });
           }, 40);
         } catch (err) {
-          console.error('Error fetching Dev.to articles:', err);
-          document.getElementById('blog-grid').innerHTML = 
+          console.error('Error fetching markdown articles:', err);
+          document.getElementById('blog-grid').innerHTML =
             '<div class="col-span-full text-center text-slate-400">Could not load articles. Please try again later.</div>';
         }
       }
-      fetchDevToArticles();
+      fetchMarkdownArticles();
     </script>
 
+    <script src="js/blog-loader.js"></script>
     <script src="js/hacker-effects.js"></script>
     <script src="js/funny-messages.js"></script>
     <script src="https://talanoa-ai.com/widget.js" data-bot="d005eb11-a222-4614-86ec-fe05c4e4cfed" defer></script>

@@ -1,0 +1,11 @@
+# Blog system - exclude these if you want
+# (but it's recommended to commit blog files!)
+
+# Uncomment below to ignore all blog posts (not recommended):
+# /blogs/*.md
+
+# Uncomment below to ignore only your drafts:
+# /blogs/draft-*.md
+# /blogs/*-draft.md
+
+# Keep everything else - blogs should be committed!
