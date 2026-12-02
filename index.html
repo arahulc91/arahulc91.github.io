@@ -1040,7 +1040,7 @@ class SoftwareEngineer {
             const tags = article.tags.slice(0, 2).map(tag => `#${tag}`).join(' ');
 
             return `
-              <div class="glass-card p-6 blog-card flex flex-col">
+              <div class="glass-card p-6 blog-card flex flex-col cursor-pointer" onclick="window.open('blog.html?post=${encodeURIComponent(article.fileName)}', '_blank');">
                 <div class="blog-card-header">
                   <h3 class="blog-card-title">${article.title}</h3>
                   <span class="blog-card-date">${date}</span>
@@ -1051,7 +1051,7 @@ class SoftwareEngineer {
                 <p class="blog-card-excerpt">${article.description}</p>
                 <div style="margin-top: auto;">
                   <p class="text-xs text-slate-500 mb-3">${tags}</p>
-                  <a href="blog.html?post=${encodeURIComponent(article.fileName)}" class="blog-card-link" target="_blank" rel="noopener noreferrer">
+                  <a href="blog.html?post=${encodeURIComponent(article.fileName)}" class="blog-card-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">
                     Read Article &rarr;
                   </a>
                 </div>
