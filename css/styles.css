@@ -435,9 +435,11 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 0;
-  width: 40px;
-  height: 40px;
-  padding: 0;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 !important;
   border-radius: 50%;
   border: 1px solid rgba(139, 92, 246, 0.22);
   background: rgba(139, 92, 246, 0.14);
@@ -448,6 +450,7 @@ h3 {
     border-color 0.25s ease,
     transform 0.25s ease;
   position: relative;
+  flex-shrink: 0;
 }
 
 .theme-toggle-btn:hover {
@@ -462,6 +465,7 @@ h3 {
   height: 20px;
   position: absolute;
   transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
 }
 
 .theme-icon-sun {
