@@ -36,44 +36,22 @@ class MarkdownBlogLoader {
   }
 
   /**
-   * Get a list of all markdown files in the blogs folder
+   * Get a list of all markdown files from manifest
    * @returns {Promise<string[]>} - Array of file names
    */
   async getBlogFileList() {
     try {
-      const response = await fetch('./blogs/');
-      const html = await response.text();
-      
-      // Parse HTML to extract markdown file names
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(html, 'text/html');
-      const links = Array.from(doc.querySelectorAll('a'))
-        .map(a => a.textContent)
-        .filter(name => name.endsWith('.md'));
-
-      return links;
-    } catch (err) {
-      console.warn('Could not fetch file list directly. Using fallback method.');
-      return this.getFallbackBlogList();
-    }
-  }
-
-  /**
-   * Fallback: Try to fetch from a manifest file or use predefined list
-   * @returns {Promise<string[]>}
-   */
-  async getFallbackBlogList() {
-    try {
-      // Try to load from a manifest file if it exists
+      // Try to load from manifest file (GitHub Pages doesn't support directory listing)
       const response = await fetch('./blogs/manifest.json');
-      if (response.ok) {
-        const data = await response.json();
-        return data.blogs || [];
+      if (!response.ok) {
+        throw new Error('Manifest not found');
       }
+      const data = await response.json();
+      return data.blogs || [];
     } catch (err) {
-      console.log('No manifest file found');
+      console.error('Failed to load manifest.json:', err);
+      return [];
     }
-    return [];
   }
 
   /**
