@@ -49,6 +49,7 @@ Copyright 2025 Alvin Rahul Chauhan. All rights reserved.
     />
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/loader.js"></script>
+    <script src="js/blog-loader.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script src="https://cdn.tailwindcss.com" defer></script>
     <script
@@ -1076,10 +1077,15 @@ class SoftwareEngineer {
             '<div class="col-span-full text-center text-slate-400">Could not load articles. Please try again later.</div>';
         }
       }
-      fetchMarkdownArticles();
+      
+      // Delay to ensure blogLoader is loaded
+      setTimeout(() => {
+        if (typeof blogLoader !== 'undefined') {
+          fetchMarkdownArticles();
+        }
+      }, 100);
     </script>
 
-    <script src="js/blog-loader.js"></script>
     <script src="js/hacker-effects.js"></script>
     <script src="js/funny-messages.js"></script>
     <script src="https://talanoa-ai.com/widget.js" data-bot="d005eb11-a222-4614-86ec-fe05c4e4cfed" defer></script>
