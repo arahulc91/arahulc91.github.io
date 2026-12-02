@@ -45,13 +45,73 @@ Copyright 2025 Alvin Rahul Chauhan. All rights reserved.
     <nav class="glass-nav fixed top-0 w-full z-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="nav-shell">
-          <a href="/" class="nav-brand"></a>
-          <div class="nav-links">
+          <a href="/" class="nav-brand">
+            <span class="nav-brand-avatar-wrap">
+              <img
+                src="https://github.com/arahulc91.png?size=96"
+                alt="Alvin Rahul Chauhan GitHub profile photo"
+                class="nav-brand-avatar"
+                loading="eager"
+                decoding="async"
+              />
+            </span>
+          </a>
+
+          <div class="hidden md:flex nav-rail">
             <a href="/#about" class="nav-link">About</a>
-            <a href="/#work" class="nav-link">Work</a>
-            <a href="/#blogs" class="nav-link">Blog</a>
+            <a href="/#experience" class="nav-link">Journey</a>
+            <a href="/#skills" class="nav-link">Capabilities</a>
+            <a href="/#portfolio" class="nav-link">Selected Work</a>
+            <a href="/#blog" class="nav-link">Blogs</a>
             <a href="/#contact" class="nav-link">Contact</a>
-            <button class="btn btn-secondary" id="theme-toggle">🌙</button>
+          </div>
+
+          <div class="hidden md:flex nav-side">
+            <div class="nav-status" aria-label="Availability status">
+              <span class="nav-status-dot"></span>
+              <span class="nav-status-copy">
+                <span class="nav-status-label">Available</span>
+                <span class="nav-status-value">for select builds</span>
+              </span>
+            </div>
+            <a href="mailto:arahuc91@gmail.com" class="nav-side-link"
+              >Say hello</a
+            >
+          </div>
+
+          <button
+            class="md:hidden text-slate-400 hover:text-white transition-colors nav-menu-button justify-self-end"
+            id="mobile-menu-button"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+          >
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16m-7 6h7"
+              />
+            </svg>
+          </button>
+        </div>
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden pb-4" id="mobile-menu">
+          <div class="mobile-menu-panel flex flex-col space-y-1 pt-1">
+            <a href="/#about" class="mobile-nav-link">About</a>
+            <a href="/#experience" class="mobile-nav-link">Journey</a>
+            <a href="/#skills" class="mobile-nav-link">Capabilities</a>
+            <a href="/#portfolio" class="mobile-nav-link">Selected Work</a>
+            <a href="/#blog" class="mobile-nav-link">Blogs</a>
+            <a href="/#contact" class="mobile-nav-link">Contact</a>
+            <a href="mailto:arahuc91@gmail.com" class="mobile-nav-link"
+              >Email</a
+            >
           </div>
         </div>
       </div>
@@ -285,6 +345,31 @@ Copyright 2025 Alvin Rahul Chauhan. All rights reserved.
 
       if (isCoarsePointer) {
         cursor.style.display = "none";
+      }
+
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          if (isHidden) {
+            mobileMenu.classList.remove('hidden');
+            mobileMenuButton.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.classList.add('hidden');
+            mobileMenuButton.setAttribute('aria-expanded', 'false');
+          }
+        });
+        
+        // Close menu when clicking on a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuButton.setAttribute('aria-expanded', 'false');
+          });
+        });
       }
     </script>
 
