@@ -981,11 +981,6 @@ h3 {
   background: rgba(139, 92, 246, 0.55);
 }
 
-/* ─── Hide system cursor ────────────────────────────────────────── */
-body:not(.touch-device) * {
-  cursor: none !important;
-}
-
 /* ─── Reduced motion ────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .bg-orb,
