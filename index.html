@@ -66,8 +66,7 @@ Copyright 2025 Alvin Rahul Chauhan. All rights reserved.
       >Skip to main content</a
     >
 
-    <!-- Custom cursor -->
-    <div class="custom-cursor" aria-hidden="true"></div>
+    <!-- Loading bar -->
     <div class="loading-bar" aria-hidden="true"></div>
 
     <!-- Ambient background orbs -->
@@ -709,60 +708,6 @@ class SoftwareEngineer {
         document
           .querySelectorAll(".fade-up")
           .forEach((el) => observer.observe(el));
-
-        // Custom cursor
-        const cursor = document.querySelector(".custom-cursor");
-        let mouseX = 0,
-          mouseY = 0,
-          curX = 0,
-          curY = 0,
-          lastTrail = 0;
-
-        function createTrail(x, y) {
-          const t = document.createElement("div");
-          t.className = "cursor-trail";
-          t.style.left = x + "px";
-          t.style.top = y + "px";
-          document.body.appendChild(t);
-          t.addEventListener("animationend", () => t.remove());
-        }
-
-        function animateCursor() {
-          curX += (mouseX - curX) * 0.25;
-          curY += (mouseY - curY) * 0.25;
-          cursor.style.transform = `translate(${curX}px, ${curY}px)`;
-          const now = Date.now();
-          if (
-            now - lastTrail > 60 &&
-            (Math.abs(mouseX - curX) > 1 || Math.abs(mouseY - curY) > 1)
-          ) {
-            createTrail(curX, curY);
-            lastTrail = now;
-          }
-          requestAnimationFrame(animateCursor);
-        }
-
-        document.addEventListener(
-          "mousemove",
-          (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-          },
-          { passive: true },
-        );
-        requestAnimationFrame(animateCursor);
-
-        const isCoarsePointer = window.matchMedia(
-          "(hover: none) and (pointer: coarse)",
-        ).matches;
-
-        if (isCoarsePointer) {
-          cursor.style.display = "none";
-          document.body.classList.add("touch-device");
-        } else {
-          document.body.classList.remove("touch-device");
-          cursor.style.display = "block";
-        }
 
         document.addEventListener(
           "mouseenter",
