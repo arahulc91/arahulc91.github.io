@@ -17,6 +17,7 @@ ROUTES = [
     ("capabilities", "Capabilities", "Skills and capabilities of Alvin Rahul Chauhan: full stack development, system architecture, cloud and team leadership."),
     ("work", "Selected Work", "Selected projects and open source work by Alvin Rahul Chauhan."),
     ("blogs", "Blogs", "Articles and blog posts by Alvin Rahul Chauhan on software engineering, AI agents and architecture."),
+    ("blogs/all", "All Blogs", "Browse all blog posts by Alvin Rahul Chauhan in one place, newest first, with a reading pane."),
     ("contact", "Contact", "Get in touch with Alvin Rahul Chauhan, Senior Software Engineer based in Fiji."),
 ]
 

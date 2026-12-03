@@ -511,6 +511,14 @@ class SoftwareEngineer {
               <div class="w-8 h-8 border-2 border-t-violet-400 border-violet-400/20 rounded-full animate-spin"></div>
             </div>
           </div>
+          <div class="flex justify-center items-center gap-4 mt-10">
+            <button id="prev-blogs" class="btn-ghost text-sm">&#8592; Previous</button>
+            <span id="blog-page-indicator" class="text-slate-500 text-sm font-mono"></span>
+            <button id="next-blogs" class="btn-ghost text-sm">Next &#8594;</button>
+          </div>
+          <div class="flex justify-center mt-6">
+            <a href="/blogs/all/" data-library class="btn-secondary text-sm">View all blogs &rarr;</a>
+          </div>
         </div>
       </section>
 
@@ -1020,13 +1028,36 @@ class SoftwareEngineer {
             `;
           }
 
-          grid.innerHTML = articles.map(createBlogCard).join('');
+          let currentBlogPage = 0;
+          const indicator = document.getElementById('blog-page-indicator');
 
-          setTimeout(() => {
-            grid.querySelectorAll('.blog-card').forEach((card, i) => {
-              setTimeout(() => card.classList.add('visible'), i * 80);
-            });
-          }, 40);
+          function blogsPerPage() {
+            if (window.innerWidth <= 640) return 3;
+            if (window.innerWidth <= 1024) return 4;
+            return 6;
+          }
+
+          function showBlogPage(page) {
+            const perPage = blogsPerPage();
+            const total = Math.ceil(articles.length / perPage);
+            page = ((page % total) + total) % total;
+            currentBlogPage = page;
+            grid.innerHTML = articles
+              .slice(page * perPage, (page + 1) * perPage)
+              .map(createBlogCard)
+              .join('');
+            indicator.textContent = `${page + 1} / ${total}`;
+            setTimeout(() => {
+              grid.querySelectorAll('.blog-card').forEach((card, i) => {
+                setTimeout(() => card.classList.add('visible'), i * 80);
+              });
+            }, 40);
+          }
+
+          showBlogPage(0);
+          document.getElementById('prev-blogs').addEventListener('click', () => showBlogPage(currentBlogPage - 1));
+          document.getElementById('next-blogs').addEventListener('click', () => showBlogPage(currentBlogPage + 1));
+          window.addEventListener('resize', () => showBlogPage(currentBlogPage));
         } catch (err) {
           console.error('Error fetching markdown articles:', err);
           document.getElementById('blog-grid').innerHTML =
