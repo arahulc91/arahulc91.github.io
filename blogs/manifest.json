@@ -1,5 +1,16 @@
 {
   "blogs": [
-    "ai-agents-communication-orchestration.md"
+    "agent-memory-patterns.md",
+    "ai-agents-communication-orchestration.md",
+    "building-software-in-the-pacific.md",
+    "ci-cd-with-github-actions-and-docker.md",
+    "evaluating-ai-agents.md",
+    "flutter-vs-react-for-cross-platform-apps.md",
+    "go-vs-rust-for-backend-services.md",
+    "leading-remote-teams-from-fiji.md",
+    "lessons-from-a-decade-in-software-engineering.md",
+    "making-a-github-pages-spa-indexable-by-google.md",
+    "mcp-model-context-protocol-in-practice.md",
+    "scalable-systems-without-over-engineering.md"
   ]
 }

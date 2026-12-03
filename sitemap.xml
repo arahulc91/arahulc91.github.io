@@ -36,7 +36,62 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arahulc91.github.io/blog.html</loc>
+    <loc>https://arahulc91.github.io/blog.html?post=agent-memory-patterns.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arahulc91.github.io/blog.html?post=ai-agents-communication-orchestration.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arahulc91.github.io/blog.html?post=building-software-in-the-pacific.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arahulc91.github.io/blog.html?post=ci-cd-with-github-actions-and-docker.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arahulc91.github.io/blog.html?post=evaluating-ai-agents.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arahulc91.github.io/blog.html?post=flutter-vs-react-for-cross-platform-apps.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arahulc91.github.io/blog.html?post=go-vs-rust-for-backend-services.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arahulc91.github.io/blog.html?post=leading-remote-teams-from-fiji.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arahulc91.github.io/blog.html?post=lessons-from-a-decade-in-software-engineering.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arahulc91.github.io/blog.html?post=making-a-github-pages-spa-indexable-by-google.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arahulc91.github.io/blog.html?post=mcp-model-context-protocol-in-practice.md</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://arahulc91.github.io/blog.html?post=scalable-systems-without-over-engineering.md</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.8</priority>
   </url>

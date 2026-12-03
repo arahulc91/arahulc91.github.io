@@ -2,12 +2,29 @@
 function markdownToHtml(markdown) {
   let html = markdown;
   
+  // Stash code so later formatting rules (italics, headings, paragraphs) can't touch it
+  const stash = [];
+  const escapeHtml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const hold = (htmlPart) => `\u0000${stash.push(htmlPart) - 1}\u0000`;
+
   // Code blocks
-  html = html.replace(/```([^\n]*)\n([\s\S]*?)```/g, '<pre><code class="language-$1">$2</code></pre>');
-  
+  html = html.replace(/```([^\n]*)\n([\s\S]*?)```/g, (m, lang, code) =>
+    hold(`<pre class="overflow-x-auto my-4 p-4 rounded bg-slate-800 text-slate-100 text-sm"><code class="language-${lang.trim()}">${escapeHtml(code)}</code></pre>`));
+
   // Inline code
-  html = html.replace(/`([^`]+)`/g, '<code class="bg-slate-800 px-2 py-1 rounded text-slate-100">$1</code>');
-  
+  html = html.replace(/`([^`\n]+)`/g, (m, code) =>
+    hold(`<code class="bg-slate-800 px-2 py-1 rounded text-slate-100">${escapeHtml(code)}</code>`));
+
+  // Tables (header row, separator row, body rows)
+  html = html.replace(/^(\|.+\|)[ \t]*\n\|[ \t:|-]+\|[ \t]*\n((?:\|.+\|[ \t]*(?:\n|$))+)/gm, (m, head, body) => {
+    const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+    const th = cells(head).map(c => `<th class="text-left px-4 py-2 border-b border-slate-600 text-violet-300">${c}</th>`).join('');
+    const rows = body.trim().split('\n').map(r =>
+      '<tr>' + cells(r).map(c => `<td class="px-4 py-2 border-b border-slate-700 text-slate-300 align-top">${c}</td>`).join('') + '</tr>'
+    ).join('');
+    return `<div class="overflow-x-auto my-4"><table class="w-full text-sm border-collapse"><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table></div>\n\n`;
+  });
+
   // Headers
   html = html.replace(/^### (.*?)$/gm, '<h3 class="text-xl font-bold mt-6 mb-3 text-violet-400">$1</h3>');
   html = html.replace(/^## (.*?)$/gm, '<h2 class="text-2xl font-bold mt-8 mb-4 text-violet-300">$1</h2>');
@@ -42,5 +59,5 @@ function markdownToHtml(markdown) {
   html = html.replace(/\n\n/g, '</p><p class="text-slate-300 leading-relaxed mb-4">');
   html = '<p class="text-slate-300 leading-relaxed mb-4">' + html + '</p>';
   
-  return html;
+  return html.replace(/\u0000(\d+)\u0000/g, (m, i) => stash[Number(i)]);
 }

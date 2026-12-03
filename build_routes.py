@@ -3,6 +3,7 @@ crawlable URL (own title, description, canonical), and refresh sitemap.xml.
 Re-run after editing index.html: python3 build_routes.py
 """
 import datetime
+import json
 import os
 import re
 
@@ -42,7 +43,10 @@ for slug, name, desc in ROUTES:
     with open(os.path.join(ROOT, slug, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
 
-urls = ["/"] + [f"/{s}/" for s, _, _ in ROUTES] + ["/blog.html"]
+with open(os.path.join(ROOT, "blogs", "manifest.json"), encoding="utf-8") as f:
+    posts = [f"/blog.html?post={n}" for n in json.load(f)["blogs"]]
+
+urls = ["/"] + [f"/{s}/" for s, _, _ in ROUTES] + posts
 today = datetime.date.today().isoformat()
 entries = "\n".join(
     f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{today}</lastmod>\n"
