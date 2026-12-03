@@ -48,6 +48,7 @@ Copyright 2025 Alvin Rahul Chauhan. All rights reserved.
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="canonical" href="https://arahulc91.github.io/" />
     <script src="js/loader.js"></script>
     <script src="js/blog-loader.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -96,7 +97,7 @@ Copyright 2025 Alvin Rahul Chauhan. All rights reserved.
     <nav class="glass-nav fixed top-0 w-full z-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="nav-shell">
-          <a href="#" class="nav-brand">
+          <a href="/" data-section="" class="nav-brand">
             <span class="nav-brand-avatar-wrap">
               <img
                 src="https://github.com/arahulc91.png?size=96"
@@ -113,12 +114,12 @@ Copyright 2025 Alvin Rahul Chauhan. All rights reserved.
           </div>
 
           <div class="hidden md:flex nav-rail">
-            <a href="#about" class="nav-link">About</a>
-            <a href="#experience" class="nav-link">Journey</a>
-            <a href="#skills" class="nav-link">Capabilities</a>
-            <a href="#portfolio" class="nav-link">Selected Work</a>
-            <a href="#blog" class="nav-link">Blogs</a>
-            <a href="#contact" class="nav-link">Contact</a>
+            <a href="/about/" data-section="about" class="nav-link">About</a>
+            <a href="/journey/" data-section="experience" class="nav-link">Journey</a>
+            <a href="/capabilities/" data-section="skills" class="nav-link">Capabilities</a>
+            <a href="/work/" data-section="portfolio" class="nav-link">Selected Work</a>
+            <a href="/blogs/" data-section="blog" class="nav-link">Blogs</a>
+            <a href="/contact/" data-section="contact" class="nav-link">Contact</a>
           </div>
 
           <div class="hidden md:flex nav-side">
@@ -169,12 +170,12 @@ Copyright 2025 Alvin Rahul Chauhan. All rights reserved.
         <!-- Mobile menu -->
         <div class="md:hidden hidden pb-4" id="mobile-menu">
           <div class="mobile-menu-panel flex flex-col space-y-1 pt-1">
-            <a href="#about" class="mobile-nav-link">About</a>
-            <a href="#experience" class="mobile-nav-link">Journey</a>
-            <a href="#skills" class="mobile-nav-link">Capabilities</a>
-            <a href="#portfolio" class="mobile-nav-link">Selected Work</a>
-            <a href="#blog" class="mobile-nav-link">Blogs</a>
-            <a href="#contact" class="mobile-nav-link">Contact</a>
+            <a href="/about/" data-section="about" class="mobile-nav-link">About</a>
+            <a href="/journey/" data-section="experience" class="mobile-nav-link">Journey</a>
+            <a href="/capabilities/" data-section="skills" class="mobile-nav-link">Capabilities</a>
+            <a href="/work/" data-section="portfolio" class="mobile-nav-link">Selected Work</a>
+            <a href="/blogs/" data-section="blog" class="mobile-nav-link">Blogs</a>
+            <a href="/contact/" data-section="contact" class="mobile-nav-link">Contact</a>
             <a href="mailto:arahuc91@gmail.com" class="mobile-nav-link"
               >Email</a
             >
@@ -224,7 +225,7 @@ Copyright 2025 Alvin Rahul Chauhan. All rights reserved.
             <button id="click-me-btn" class="btn-primary">
               &#10024; Say Hello
             </button>
-            <a href="#portfolio" class="btn-secondary">View My Work &rarr;</a>
+            <a href="/work/" data-section="portfolio" class="btn-secondary">View My Work &rarr;</a>
             <button id="play-snake" class="btn-ghost">
               &#x1F40D; Play Snake
             </button>
@@ -772,13 +773,13 @@ class SoftwareEngineer {
           .filter(Boolean);
         const navSectionLinks = Array.from(
           document.querySelectorAll(
-            '.nav-link[href^="#"], .mobile-nav-link[href^="#"]',
+            '.nav-link[data-section], .mobile-nav-link[data-section]',
           ),
         );
 
         function setActiveNav(sectionId) {
           navSectionLinks.forEach((link) => {
-            const isActive = link.getAttribute("href") === `#${sectionId}`;
+            const isActive = link.dataset.section === sectionId;
             link.classList.toggle("is-active", isActive);
             if (isActive) {
               link.setAttribute("aria-current", "page");
@@ -1042,6 +1043,7 @@ class SoftwareEngineer {
       }, 100);
     </script>
 
+    <script src="js/router.js"></script>
     <script src="js/hacker-effects.js"></script>
     <script src="js/funny-messages.js"></script>
     <script src="https://talanoa-ai.com/widget.js" data-bot="d005eb11-a222-4614-86ec-fe05c4e4cfed" defer></script>
