@@ -152,10 +152,11 @@ class SnakeGame {
             this.gridSize - 1
         );
 
-        // Draw score
-        this.ctx.fillStyle = this.colors.text;
-        this.ctx.font = '20px "Share Tech Mono"';
-        this.ctx.fillText(`Score: ${this.score}`, 10, 30);
+        // Draw score above the canvas using DOM
+        const scoreElement = document.getElementById('snake-score');
+        if (scoreElement) {
+            scoreElement.textContent = `Score: ${this.score}`;
+        }
 
         if (this.gameOver) {
             this.ctx.fillStyle = this.colors.text;
