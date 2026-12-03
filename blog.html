@@ -228,23 +228,6 @@ Copyright 2025 Alvin Rahul Chauhan. All rights reserved.
 
           // Convert and display content
           document.getElementById('blog-content').innerHTML = markdownToHtml(article.body);
-
-          // Setup blog navigation
-          const currentIndex = blogLoader.blogs.findIndex(b => b.fileName === fileName);
-          const prevBlog = currentIndex > 0 ? blogLoader.blogs[currentIndex - 1] : null;
-          const nextBlog = currentIndex < blogLoader.blogs.length - 1 ? blogLoader.blogs[currentIndex + 1] : null;
-
-          if (prevBlog) {
-            document.getElementById('prev-blog').href = `blog.html?post=${encodeURIComponent(prevBlog.fileName)}`;
-            document.getElementById('prev-blog').textContent = `← ${prevBlog.title}`;
-            document.getElementById('prev-blog').style.display = 'inline-block';
-          }
-
-          if (nextBlog) {
-            document.getElementById('next-blog').href = `blog.html?post=${encodeURIComponent(nextBlog.fileName)}`;
-            document.getElementById('next-blog').textContent = `${nextBlog.title} →`;
-            document.getElementById('next-blog').style.display = 'inline-block';
-          }
         } catch (err) {
           console.error('Error loading blog post:', err);
           document.getElementById('blog-content').innerHTML = 
